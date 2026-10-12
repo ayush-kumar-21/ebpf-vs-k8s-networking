@@ -1,0 +1,3 @@
+# With "require review from Code Owners" in the main ruleset, only this account's
+# approval satisfies the review requirement. The PR author can never self-approve.
+* @Azure-Drive
