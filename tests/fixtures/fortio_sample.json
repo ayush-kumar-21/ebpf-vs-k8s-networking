@@ -1,0 +1,15 @@
+{
+  "RequestedQPS": "100",
+  "ActualQPS": 99.5,
+  "RetCodes": {"200": 90, "503": 6, "-1": 4},
+  "DurationHistogram": {
+    "Count": 100,
+    "Percentiles": [
+      {"Percentile": 50, "Value": 0.0012},
+      {"Percentile": 75, "Value": 0.0015},
+      {"Percentile": 90, "Value": 0.002},
+      {"Percentile": 99, "Value": 0.0051},
+      {"Percentile": 99.9, "Value": 0.009}
+    ]
+  }
+}
