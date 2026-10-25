@@ -8,6 +8,7 @@ import json
 import subprocess
 import threading
 import time
+from datetime import datetime, timezone
 from pathlib import Path
 
 from bench.metrics import parse_docker_stats_line, parse_fortio, summarize_stats
@@ -80,6 +81,14 @@ def run_one(mode, scale, load, rep, duration, outdir):
     return result
 
 
+def record_image_ids(results_dir, mode, raw):
+    results_dir.mkdir(exist_ok=True)
+    ids = sorted({l for l in raw.splitlines() if l.strip()})
+    stamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    with open(results_dir / f"versions-{mode}.txt", "a") as f:
+        f.write(f"# pod imageIDs (bench.run, {stamp})\n" + "".join(i + "\n" for i in ids))
+
+
 def main(argv=None):
     p = argparse.ArgumentParser()
     p.add_argument("--mode", required=True, choices=["traditional", "ebpf"])
@@ -95,9 +104,9 @@ def main(argv=None):
     sh("kubectl", "apply", "-f", str(ROOT / "workload" / "app.yaml"))
     sh("kubectl", "rollout", "status", "deploy/frontend", "--timeout=180s")
     sh("kubectl", "wait", "--for=condition=Ready", "pod/fortio", "--timeout=180s")
-    with open(ROOT / "results" / f"versions-{a.mode}.txt", "a") as f:
-        f.write(sh("kubectl", "get", "pods", "-o",
-                   'jsonpath={range .items[*]}{.status.containerStatuses[0].imageID}{"\\n"}{end}'))
+    record_image_ids(ROOT / "results", a.mode, sh(
+        "kubectl", "get", "pods", "-o",
+        'jsonpath={range .items[*]}{.status.containerStatuses[0].imageID}{"\\n"}{end}'))
 
     outdir = Path(a.out) / a.mode
     outdir.mkdir(parents=True, exist_ok=True)
