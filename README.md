@@ -66,7 +66,7 @@ Per-cell medians are in `results/summary.csv`. Key numbers (traditional vs eBPF,
 | Heavy traffic -> eBPF | Contradicted | At max load traditional delivers 12-20 % more req/s in every scale; eBPF is 10-17 % lower. |
 | Small / low-load cluster -> traditional | Mostly confirmed | Traditional uses about 1.3 GiB less memory; CPU per request ties at low load. But at small scale eBPF already gives lower p99 under medium load and newconn, so the latency argument for traditional does not hold. Only the resource and simplicity argument does. |
 | Resource-constrained nodes -> traditional | Confirmed (memory) | Traditional uses less memory in all 12 cells (0.8-1.4 GiB less). The cause was not measured (only docker-stats node totals); the Cilium agent and eBPF maps are a hypothesis. CPU per request: at medium load eBPF is equal or better; at low load it is 2-13 % higher (counted as a tie); at `high` it is worse in all three scales (3.42 vs 3.04, 3.67 vs 3.10, 3.83 vs 3.30 % per 1k req/s, +12 to +18 %), reflecting its lower throughput on a saturated VM. |
-| Workload-specific -> choose by workload | Confirmed | The matrix gives Traditional for `high` and for large/low, and Trade-off for the other nine cells (eBPF better on latency at medium load and newconn, worse on memory). No single datapath wins everywhere. |
+| Workload-specific -> choose by workload | Confirmed | The matrix gives Traditional for `high` and for large/low, and Trade-off for the other eight cells (eBPF better on latency at medium load and newconn, worse on memory). No single datapath wins everywhere. |
 
 Throughput at `low`, `medium` and `newconn` is rate-limited by the load generator, so it is a tie by construction; only `high` discriminates.
 
