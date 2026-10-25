@@ -131,4 +131,7 @@ spec:
     bench: client
   containers:
     - name: fortio
-      image: fortio/fortio:latest
+      image: fortio/fortio:1.76.0
+      imagePullPolicy: IfNotPresent
+      command: ["/usr/bin/fortio"]
+      args: ["server", "-http-port", "127.0.0.1:8080", "-grpc-port", "disabled", "-redirect-port", "disabled", "-tcp-port", "disabled", "-udp-port", "disabled"]
