@@ -1,0 +1,10 @@
+mode=ebpf
+kind v0.33.0 go1.27.1 darwin/arm64
+Server Version: v1.37.0
+cilium-cli: v0.20.1 compiled with go1.27.1 on darwin/arm64
+cilium image (default): v1.20.1
+cilium image (stable): v1.20.4
+cilium image (running): 1.20.1
+# pod imageIDs (bench.run, 2026-10-25T10:45:09Z)
+docker.io/fortio/fortio@sha256:3dd31ddeb4f962a1dae8cc2a0bce62c408ac830c8435bbea51b1e0fd4c8f7181
+docker.io/library/nginx@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10

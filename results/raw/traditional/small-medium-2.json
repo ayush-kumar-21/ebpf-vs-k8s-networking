@@ -1,0 +1,16 @@
+{
+  "mode": "traditional",
+  "scale": "small",
+  "load": "medium",
+  "rep": 2,
+  "actual_qps": 999.9736648102272,
+  "requested_qps": "1000",
+  "requests": 60000,
+  "p50_ms": 0.6919554702852345,
+  "p90_ms": 1.697674418604651,
+  "p99_ms": 2.8984438984438996,
+  "error_rate": 0.0,
+  "cpu_pct_total": 43.107,
+  "mem_mib_total": 1112.6399999999999,
+  "stats_samples": 30
+}
