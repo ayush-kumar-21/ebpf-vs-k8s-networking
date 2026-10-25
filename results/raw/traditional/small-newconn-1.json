@@ -1,0 +1,16 @@
+{
+  "mode": "traditional",
+  "scale": "small",
+  "load": "newconn",
+  "rep": 1,
+  "actual_qps": 399.98169093142667,
+  "requested_qps": "400",
+  "requests": 24000,
+  "p50_ms": 3.2640377196742394,
+  "p90_ms": 4.9494238156209995,
+  "p99_ms": 7.814814814814808,
+  "error_rate": 0.0,
+  "cpu_pct_total": 41.81533333333333,
+  "mem_mib_total": 1134.4633333333334,
+  "stats_samples": 30
+}

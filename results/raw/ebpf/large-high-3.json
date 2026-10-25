@@ -1,0 +1,16 @@
+{
+  "mode": "ebpf",
+  "scale": "large",
+  "load": "high",
+  "rep": 3,
+  "actual_qps": 143832.50876154422,
+  "requested_qps": "max",
+  "requests": 8630091,
+  "p50_ms": 0.5401462070089711,
+  "p90_ms": 0.9523632681463251,
+  "p99_ms": 2.1247127975644586,
+  "error_rate": 0.0,
+  "cpu_pct_total": 550.1376666666666,
+  "mem_mib_total": 3742.6970666666666,
+  "stats_samples": 30
+}

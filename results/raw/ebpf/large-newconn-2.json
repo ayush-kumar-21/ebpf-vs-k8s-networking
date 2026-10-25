@@ -1,0 +1,16 @@
+{
+  "mode": "ebpf",
+  "scale": "large",
+  "load": "newconn",
+  "rep": 2,
+  "actual_qps": 399.98326524015977,
+  "requested_qps": "400",
+  "requests": 24000,
+  "p50_ms": 1.6117278240312467,
+  "p90_ms": 2.4764678471575023,
+  "p99_ms": 2.97972972972973,
+  "error_rate": 0.0,
+  "cpu_pct_total": 38.62833333333333,
+  "mem_mib_total": 3756.919733333333,
+  "stats_samples": 30
+}
